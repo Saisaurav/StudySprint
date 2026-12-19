@@ -3,182 +3,479 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard · StudySprint</title>
-  <meta name="description" content="StudySprint — a smart study planner that turns your daily study logs into clear feedback and reminders." />
+  <title>StudySprint · Make every hour count</title>
+  <meta name="description" content="StudySprint is a study journal for your browser: log sessions, see where your time goes, and get gentle nudges before exams." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/intro.css" />
-  <!-- Intro: decide before first paint whether to play it (once per browser session) -->
-  <script>
-    (function () {
-      try {
-        if (!sessionStorage.getItem('ss-intro-seen')) {
-          var r = document.documentElement;
-          r.classList.add('ss-intro');
-          setTimeout(function () { r.classList.remove('ss-intro'); }, 7000);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <link rel="stylesheet" href="css/home.css" />
 </head>
-<body>
-  <header class="topbar">
+<body class="home">
+  <!-- Shared hand-drawn filters (used by every sketch on this page) -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" />
+        <feDisplacementMap in="SourceGraphic" scale="1.8" />
+      </filter>
+      <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" />
+        <feDisplacementMap in="SourceGraphic" scale="2.4" />
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="topbar home-topbar">
     <div class="container topbar-inner">
       <a href="index.html" class="brand" aria-label="StudySprint home">
         <img src="assets/logo-wordmark.png" alt="StudySprint" class="brand-logo" width="900" height="207" />
       </a>
-      <nav class="nav" aria-label="Main">
-        <a href="index.html" class="nav-link active" aria-current="page">Dashboard</a>
-        <a href="log.html" class="nav-link">Log</a>
-        <a href="history.html" class="nav-link">History</a>
-        <a href="tools.html" class="nav-link">Focus &amp; exams</a>
+      <nav class="home-nav" aria-label="Main">
+        <a href="#how" class="home-nav-link">How it works</a>
+        <a href="#features" class="home-nav-link">Features</a>
+        <a href="#goal" class="home-nav-link">Your goal</a>
+        <a href="dashboard.html" class="btn-sketch btn-sketch-sm" data-enter>Open dashboard →</a>
       </nav>
     </div>
   </header>
 
-  <main class="container page">
-    <section class="page-head">
-      <div>
-        <p class="eyebrow" id="todayLabel">Today</p>
-        <h1>Your study dashboard</h1>
-        <p class="muted">"This week" means the last 7 days, including today.</p>
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <!-- floating doodles in the background -->
+      <div class="doodles" aria-hidden="true">
+        <svg class="doodle d1" data-depth="18" viewBox="0 0 40 40"><path filter="url(#rough)" d="M20 4 L24 16 L36 17 L26 24 L30 36 L20 29 L10 36 L14 24 L4 17 L16 16 Z" /></svg>
+        <svg class="doodle d2" data-depth="-14" viewBox="0 0 80 30"><path filter="url(#rough)" d="M4 18 Q14 2 24 16 T44 16 T64 16 T78 12" /></svg>
+        <svg class="doodle d3" data-depth="10" viewBox="0 0 40 40"><circle filter="url(#rough)" cx="20" cy="20" r="14" /><path d="M20 12 L20 20 L26 24" /></svg>
+        <svg class="doodle d4" data-depth="-22" viewBox="0 0 60 40"><path filter="url(#rough)" d="M4 20 L56 4 L36 36 L28 24 Z M28 24 L56 4" /></svg>
+        <svg class="doodle d5" data-depth="16" viewBox="0 0 30 30"><path filter="url(#rough)" d="M15 3 L15 27 M3 15 L27 15" /></svg>
+        <svg class="doodle d6" data-depth="-8" viewBox="0 0 40 40"><path filter="url(#rough)" d="M20 6 C10 -2 0 12 20 34 C40 12 30 -2 20 6 Z" /></svg>
       </div>
-      <div class="head-actions">
-        <a href="tools.html" class="btn btn-ghost">Start focus timer</a>
-        <a href="log.html" class="btn btn-primary">Log a session</a>
-      </div>
-    </section>
 
-    <!-- Empty state (shown when there are no sessions) -->
-    <section id="emptyState" class="card empty" hidden>
-      <h2>No study sessions yet</h2>
-      <p class="muted">Log your first session, or load fictional sample data to see how the dashboard works.</p>
-      <div class="empty-actions">
-        <a href="log.html" class="btn btn-primary">Log your first session</a>
-        <button type="button" class="btn btn-ghost" id="loadSampleBtn">Load sample data</button>
-      </div>
-    </section>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" id="heroEyebrow">A study journal for your browser</p>
+          <h1 class="hero-title">
+            Make every
+            <span class="scribble-word">hour
+              <svg class="scribble" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 16 C40 6 90 4 130 10 S200 20 216 8" /></svg>
+            </span>
+            count.
+          </h1>
+          <p class="hero-lede">Log what you studied, watch the week fill up, and get a nudge before a subject goes quiet. No account, no fuss. Everything stays in this browser.</p>
 
-    <!-- Key totals -->
-    <section class="stats" aria-label="Key totals">
-      <article class="card stat">
-        <p class="stat-label">Hours this week</p>
-        <p class="stat-value" id="statWeekHours">0 h</p>
-        <p class="stat-sub" id="statWeekSessions">0 sessions</p>
-      </article>
-      <article class="card stat">
-        <p class="stat-label">Weekly goal</p>
-        <p class="stat-value" id="statGoalPct">0%</p>
-        <p class="stat-sub" id="statGoalSub">of 10 h target</p>
-      </article>
-      <article class="card stat">
-        <p class="stat-label">Weakest subject</p>
-        <p class="stat-value stat-value-text" id="statWeakest">—</p>
-        <p class="stat-sub" id="statWeakestSub">Lowest average confidence</p>
-      </article>
-      <article class="card stat">
-        <p class="stat-label">Study streak</p>
-        <p class="stat-value" id="statStreak">0 days</p>
-        <p class="stat-sub" id="statStreakSub">Log today to keep it going</p>
-      </article>
-    </section>
-
-    <div class="grid">
-      <!-- Goal + progress -->
-      <section class="card" aria-labelledby="goalTitle">
-        <div class="card-head">
-          <h2 id="goalTitle">Weekly target</h2>
-          <span class="pill" id="goalPill">0 / 10 h</span>
-        </div>
-        <div class="progress" role="progressbar" aria-label="Progress towards weekly target" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalProgress">
-          <div class="progress-bar" id="goalBar"></div>
-        </div>
-        <p class="muted small" id="goalText">Set a goal to start tracking.</p>
-
-        <form id="goalForm" class="goal-form" novalidate>
-          <label for="goalInput">Study hours per week</label>
-          <div class="goal-row">
-            <input type="number" id="goalInput" name="goal" min="1" max="100" step="0.5" inputmode="decimal" required />
-            <button type="submit" class="btn btn-primary">Save goal</button>
+          <div class="hero-ctas">
+            <a href="dashboard.html" class="btn-sketch btn-sketch-primary" id="heroCta" data-enter>Open my dashboard</a>
+            <button type="button" class="btn-sketch" id="sampleBtn">Peek with sample data</button>
           </div>
-          <p class="field-error" id="goalError" role="alert"></p>
-        </form>
-      </section>
 
-      <!-- Smart alerts -->
-      <section class="card" aria-labelledby="alertsTitle">
-        <div class="card-head">
-          <h2 id="alertsTitle">Smart alerts</h2>
-          <span class="pill pill-soft" id="alertCount">0</span>
+          <!-- Shown only to returning students (filled by home.js) -->
+          <aside class="welcome-note" id="welcomeNote" hidden aria-live="polite">
+            <span class="tape" aria-hidden="true"></span>
+            <p class="hand">Welcome back!</p>
+            <p id="welcomeText">You've logged some study time.</p>
+          </aside>
+
+          <p class="hero-hint hand" aria-hidden="true">
+            psst… the lamp, notebook &amp; sticky note are clickable
+            <svg viewBox="0 0 70 40" class="hint-arrow"><path filter="url(#rough)" d="M4 8 C24 2 50 8 60 30 M60 30 L48 26 M60 30 L62 18" /></svg>
+          </p>
         </div>
-        <ul class="alerts" id="alertsList" aria-live="polite"></ul>
-      </section>
 
-      <!-- Subject chart -->
-      <section class="card card-wide" aria-labelledby="chartTitle">
-        <div class="card-head">
-          <h2 id="chartTitle">Study time per subject</h2>
-          <div class="segmented" role="group" aria-label="Chart range">
-            <button type="button" class="seg-btn active" data-range="week" aria-pressed="true">This week</button>
-            <button type="button" class="seg-btn" data-range="all" aria-pressed="false">All time</button>
+        <!-- Interactive desk scene -->
+        <div class="hero-art" data-depth="6">
+          <svg class="desk-scene" id="deskScene" viewBox="0 0 520 440" role="img" aria-labelledby="sceneTitle">
+            <title id="sceneTitle">A hand-drawn study desk with a lamp, notebook, pencil, mug, books and a wall clock</title>
+            <g filter="url(#rough)" stroke="#35312D" stroke-linecap="round" stroke-linejoin="round">
+              <!-- backdrop blob -->
+              <path class="s-blob" fill="#D99B75" fill-opacity=".24" stroke="none" d="M110 110 C160 40 360 30 420 100 C480 170 470 270 400 296 C320 324 160 322 104 274 C58 234 70 160 110 110 Z" />
+
+              <!-- wall clock -->
+              <g class="s-clock s-pop" style="--d:.2s">
+                <circle cx="118" cy="86" r="34" fill="#FFFCF7" stroke-width="2.4" />
+                <circle cx="118" cy="86" r="27" fill="none" stroke-width="1" stroke-dasharray="2 9.3" />
+                <path class="s-hand-m" d="M118 86 L118 64" stroke-width="3" />
+                <path class="s-hand-h" d="M118 86 L132 92" stroke-width="3.4" />
+                <path class="s-hand-s" d="M118 90 L118 60" stroke="#B85F43" stroke-width="1.4" />
+                <circle cx="118" cy="86" r="3" fill="#35312D" />
+              </g>
+
+              <!-- sticky notes (click to tick them off) -->
+              <g class="s-sticky s-pop" id="sticky" style="--d:.35s" tabindex="0" role="button" aria-label="Sticky note to-do list. Press to tick items off.">
+                <g class="sticky-lift"><g transform="rotate(4 380 76)">
+                  <rect x="330" y="30" width="100" height="94" rx="2" fill="#F2C3A4" stroke-width="2" />
+                  <path d="M342 44 L414 44" stroke="#B85F43" stroke-width="2" />
+                  <rect x="342" y="58" width="9" height="9" rx="1.5" fill="#FFFCF7" stroke-width="1.5" />
+                  <path d="M358 63 L414 62" stroke-width="1.4" />
+                  <rect x="342" y="78" width="9" height="9" rx="1.5" fill="#FFFCF7" stroke-width="1.5" />
+                  <path d="M358 83 L404 82" stroke-width="1.4" />
+                  <rect x="342" y="98" width="9" height="9" rx="1.5" fill="#FFFCF7" stroke-width="1.5" />
+                  <path d="M358 103 L410 102" stroke-width="1.4" />
+                  <path class="s-tick t1" pathLength="1" d="M341 61 L346 66 L355 54" stroke="#6B7540" stroke-width="2.6" fill="none" />
+                  <path class="s-tick t2" pathLength="1" d="M341 81 L346 86 L355 74" stroke="#6B7540" stroke-width="2.6" fill="none" />
+                  <path class="s-tick t3" pathLength="1" d="M341 101 L346 106 L355 94" stroke="#6B7540" stroke-width="2.6" fill="none" />
+                </g></g>
+                <rect x="368" y="22" width="30" height="12" fill="#E8E8D0" fill-opacity=".85" stroke="none" transform="rotate(-6 383 28)" />
+              </g>
+
+              <!-- light cone (behind the desk items) -->
+              <path class="s-cone" fill="#F7EAC9" fill-opacity=".9" stroke="none" d="M150 186 L196 176 L330 300 L150 301 Z" />
+
+              <!-- desk -->
+              <path class="s-board" fill="#D99B75" stroke-width="2.4" d="M26 300 Q260 294 494 301 L492 318 Q260 313 28 320 Z" />
+              <path class="s-leg" fill="none" stroke-width="3.6" d="M56 320 L59 426" />
+              <path class="s-leg" fill="none" stroke-width="3.6" d="M464 318 L460 426" />
+              <path class="s-leg" fill="none" stroke-width="1.6" d="M70 338 L452 336" stroke-dasharray="2 10" opacity=".5" />
+
+              <!-- lamp (click to switch) -->
+              <g class="s-lamp" id="lamp" tabindex="0" role="button" aria-label="Desk lamp. Press to switch the light." aria-pressed="true">
+                <path fill="#35312D" stroke-width="2" d="M66 300 Q68 286 94 285 Q120 286 122 300 Z" />
+                <path fill="none" stroke-width="4.4" d="M94 286 L80 230 L128 190" />
+                <circle cx="80" cy="230" r="4.2" fill="#F7F0E8" stroke-width="2" />
+                <circle class="s-glow" cx="172" cy="188" r="15" fill="#FFF6E3" stroke="none" />
+                <circle class="s-bulb" cx="172" cy="186" r="6.5" fill="#FFFCF7" stroke-width="1.8" />
+                <path fill="#82917A" stroke-width="2.4" d="M124 186 Q144 160 168 172 L194 176 Q170 198 140 192 Z" />
+                <circle cx="128" cy="190" r="4.2" fill="#F7F0E8" stroke-width="2" />
+                <!-- big invisible hit area for easy tapping -->
+                <rect x="60" y="160" width="140" height="142" fill="transparent" stroke="none" />
+              </g>
+
+              <!-- notebook (click to open) -->
+              <g class="s-book" id="notebook" tabindex="0" role="button" aria-label="Notebook. Press to open it." aria-pressed="false">
+                <g class="book-closed">
+                  <g transform="rotate(-3 236 300)">
+                    <rect x="196" y="196" width="94" height="104" rx="3" fill="#FFFCF7" stroke-width="2" />
+                    <rect x="188" y="192" width="94" height="108" rx="3" fill="#B85F43" stroke-width="2.4" />
+                    <path fill="none" stroke-width="2" d="M200 193 L200 299" />
+                    <path fill="none" stroke="#F7F0E8" stroke-width="2.4" d="M270 193 L270 299" />
+                    <rect x="212" y="208" width="50" height="14" rx="2" fill="#FFFCF7" stroke-width="1.6" />
+                    <path fill="none" stroke-width="1.4" d="M219 215 L254 215" />
+                    <circle cx="236" cy="258" r="16" fill="#FFFCF7" stroke-width="1.8" />
+                    <path class="s-check" pathLength="1" fill="none" stroke="#6B7540" stroke-width="3.6" d="M227 259 L234 266 L245 251" />
+                  </g>
+                </g>
+                <g class="book-open">
+                  <!-- open spread lying on the desk, tilted toward us -->
+                  <path fill="#FFFCF7" stroke-width="2.2" d="M150 238 Q190 226 234 236 L236 300 Q192 290 146 300 Z" />
+                  <path fill="#FFFCF7" stroke-width="2.2" d="M234 236 Q280 226 322 238 L326 300 Q282 290 236 300 Z" />
+                  <path fill="none" stroke="#B85F43" stroke-width="2.6" d="M146 300 Q192 292 236 302 Q282 292 326 300" />
+                  <!-- little bar chart on the left page -->
+                  <path stroke-width="1.4" d="M162 288 L222 286" />
+                  <rect class="bar b1" x="166" y="268" width="9" height="19" fill="#B85F43" stroke-width="1.4" />
+                  <rect class="bar b2" x="180" y="258" width="9" height="29" fill="#D99B75" stroke-width="1.4" />
+                  <rect class="bar b3" x="194" y="264" width="9" height="23" fill="#82917A" stroke-width="1.4" />
+                  <rect class="bar b4" x="208" y="252" width="9" height="35" fill="#B85F43" stroke-width="1.4" />
+                  <!-- notes on the right page -->
+                  <path stroke-width="1.3" d="M248 252 L310 250 M248 264 L300 262 M248 276 L312 274" />
+                  <path d="M300 262 L304 270 L312 271 L306 277 L308 285 L300 281 L293 285 L295 277 L289 271 L297 270 Z" fill="#F2C3A4" stroke-width="1.4" />
+                  <text x="248" y="290" class="scene-hand">7.7 h!</text>
+                </g>
+                <rect x="140" y="186" width="190" height="118" fill="transparent" stroke="none" />
+              </g>
+
+              <!-- pencil (hover to wiggle) -->
+              <g class="s-pencil" id="pencil">
+                <g class="pencil-wiggle"><g transform="rotate(-4 340 296)">
+                  <rect x="306" y="290" width="9" height="9" rx="2" fill="#B85F43" stroke-width="1.6" />
+                  <rect x="314" y="290" width="6" height="9" fill="#D99B75" stroke-width="1.6" />
+                  <rect x="320" y="290" width="42" height="9" fill="#82917A" stroke-width="1.8" />
+                  <path fill="#FFFCF7" stroke-width="1.6" d="M362 290 L378 294.5 L362 299 Z" />
+                  <path fill="#35312D" stroke="none" d="M373 293 L378 294.5 L373 296 Z" />
+                </g></g>
+                <rect x="300" y="280" width="84" height="24" fill="transparent" stroke="none" />
+              </g>
+
+              <!-- mug with steam -->
+              <g class="s-mug" id="mug">
+                <path class="steam st1" fill="none" stroke-width="2" opacity=".55" d="M396 246 C388 236 404 228 396 216" />
+                <path class="steam st2" fill="none" stroke-width="2" opacity=".55" d="M410 248 C402 236 418 226 410 212" />
+                <path fill="#FFFCF7" stroke-width="2.4" d="M384 254 L424 254 L420 298 Q404 302 388 298 Z" />
+                <path fill="none" stroke-width="2.4" d="M423 264 Q438 266 434 280 Q430 290 420 288" />
+                <path fill="none" stroke="#B85F43" stroke-width="3" d="M386 268 L422 268" />
+              </g>
+
+              <!-- book stack -->
+              <g class="s-stack">
+                <rect x="434" y="280" width="54" height="20" rx="2" fill="#82917A" stroke-width="2" />
+                <path d="M442 290 L480 290" stroke="#F7F0E8" stroke-width="1.6" />
+                <rect x="440" y="262" width="46" height="18" rx="2" fill="#B85F43" stroke-width="2" transform="rotate(-4 463 271)" />
+                <rect x="438" y="246" width="40" height="16" rx="2" fill="#F2C3A4" stroke-width="2" transform="rotate(3 458 254)" />
+              </g>
+            </g>
+                      </svg>
+          <p class="scene-caption hand" id="sceneCaption" aria-live="polite">Lamp's on. Let's study.</p>
+        </div>
+      </div>
+
+      <a href="#how" class="scroll-cue" aria-label="Scroll to how it works">
+        <svg viewBox="0 0 30 40" aria-hidden="true"><path filter="url(#rough)" d="M15 4 L15 34 M5 24 L15 35 L25 24" /></svg>
+      </a>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section how" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title">Three steps. One honest picture of your week.</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step sketch-card reveal" style="--rot:-1.2deg">
+            <span class="step-num hand">1</span>
+            <svg class="step-art draw" viewBox="0 0 120 90" aria-hidden="true">
+              <g filter="url(#rough)">
+                <rect pathLength="1" class="ln" x="20" y="12" width="64" height="70" rx="4" />
+                <path pathLength="1" class="ln" d="M32 30 L72 30 M32 44 L66 44 M32 58 L70 58" />
+                <path pathLength="1" class="ln accent" d="M78 70 L104 18 L112 22 L86 74 L76 78 Z" />
+              </g>
+            </svg>
+            <h3>Log it</h3>
+            <p>Subject, topic, minutes and how confident you felt, from 1 to 5. It takes about ten seconds.</p>
+          </li>
+          <li class="step sketch-card reveal" style="--rot:.8deg; --delay:.12s">
+            <span class="step-num hand">2</span>
+            <svg class="step-art draw" viewBox="0 0 120 90" aria-hidden="true">
+              <g filter="url(#rough)">
+                <path pathLength="1" class="ln" d="M14 80 L108 80 M14 80 L14 10" />
+                <path pathLength="1" class="ln accent" d="M24 78 L24 52 L38 52 L38 78 M48 78 L48 30 L62 30 L62 78 M72 78 L72 44 L86 44 L86 78" />
+                <path pathLength="1" class="ln" d="M20 40 C40 20 60 36 78 18 L96 12" />
+              </g>
+            </svg>
+            <h3>See it</h3>
+            <p>Your dashboard adds up the week, charts time per subject and spots the one that needs love.</p>
+          </li>
+          <li class="step sketch-card reveal" style="--rot:-.6deg; --delay:.24s">
+            <span class="step-num hand">3</span>
+            <svg class="step-art draw" viewBox="0 0 120 90" aria-hidden="true">
+              <g filter="url(#rough)">
+                <path pathLength="1" class="ln" d="M60 14 C40 14 34 30 34 46 L28 62 L92 62 L86 46 C86 30 80 14 60 14 Z" />
+                <path pathLength="1" class="ln" d="M50 70 C52 80 68 80 70 70" />
+                <path pathLength="1" class="ln accent" d="M18 22 L8 16 M102 22 L112 16 M14 42 L4 42 M106 42 L116 42" />
+              </g>
+            </svg>
+            <h3>Fix it</h3>
+            <p>Smart alerts remind you about neglected subjects, your weekly target and exams that are close.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES (notebook tabs) ================= -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What's inside</p>
+          <h2 class="section-title">Flip through the journal.</h2>
+        </div>
+
+        <div class="journal reveal">
+          <div class="journal-tabs" role="tablist" aria-label="StudySprint features">
+            <button class="j-tab" role="tab" id="tab-dash" aria-controls="panel-dash" aria-selected="true">Dashboard</button>
+            <button class="j-tab" role="tab" id="tab-alerts" aria-controls="panel-alerts" aria-selected="false" tabindex="-1">Smart alerts</button>
+            <button class="j-tab" role="tab" id="tab-timer" aria-controls="panel-timer" aria-selected="false" tabindex="-1">Focus timer</button>
+            <button class="j-tab" role="tab" id="tab-exams" aria-controls="panel-exams" aria-selected="false" tabindex="-1">Exams</button>
+            <button class="j-tab" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">History</button>
+          </div>
+
+          <div class="journal-page">
+            <!-- Dashboard -->
+            <div class="j-panel" role="tabpanel" id="panel-dash" aria-labelledby="tab-dash">
+              <div class="j-copy">
+                <h3>Your week on one page</h3>
+                <ul class="hand-list">
+                  <li>Hours studied in the last 7 days</li>
+                  <li>Time per subject and per day, charted</li>
+                  <li>Your weakest subject, by confidence</li>
+                  <li>Progress bar toward your weekly goal</li>
+                </ul>
+                <a href="dashboard.html" class="link" data-enter>Open the dashboard →</a>
+              </div>
+              <svg class="j-art draw" viewBox="0 0 260 180" aria-hidden="true">
+                <g filter="url(#rough)">
+                  <rect pathLength="1" class="ln" x="10" y="10" width="240" height="160" rx="6" />
+                  <path pathLength="1" class="ln" d="M10 40 L250 40" />
+                  <rect pathLength="1" class="ln fill-peach" x="24" y="54" width="60" height="34" rx="3" />
+                  <rect pathLength="1" class="ln fill-peach" x="98" y="54" width="60" height="34" rx="3" />
+                  <rect pathLength="1" class="ln fill-peach" x="172" y="54" width="64" height="34" rx="3" />
+                  <path pathLength="1" class="ln" d="M24 156 L236 156" />
+                  <path pathLength="1" class="ln accent thick" d="M34 154 L34 124 M60 154 L60 108 M86 154 L86 132 M112 154 L112 100 M138 154 L138 118 M164 154 L164 128 M190 154 L190 112" />
+                  <circle cx="24" cy="25" r="5" class="fill-terra" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Alerts -->
+            <div class="j-panel" role="tabpanel" id="panel-alerts" aria-labelledby="tab-alerts" hidden>
+              <div class="j-copy">
+                <h3>A friend who notices</h3>
+                <ul class="hand-list">
+                  <li>"You haven't studied Geography for 6 days"</li>
+                  <li>How much is left of this week's target</li>
+                  <li>Subjects where your confidence is low</li>
+                  <li>A reminder when today is still empty</li>
+                </ul>
+              </div>
+              <svg class="j-art draw" viewBox="0 0 260 180" aria-hidden="true">
+                <g filter="url(#rough)">
+                  <rect pathLength="1" class="ln fill-peach" x="30" y="24" width="200" height="38" rx="4" />
+                  <path pathLength="1" class="ln accent" d="M30 24 L30 62" />
+                  <path pathLength="1" class="ln" d="M46 44 L200 44" />
+                  <rect pathLength="1" class="ln fill-peach" x="30" y="74" width="200" height="38" rx="4" />
+                  <path pathLength="1" class="ln accent" d="M30 74 L30 112" />
+                  <path pathLength="1" class="ln" d="M46 94 L180 94" />
+                  <rect pathLength="1" class="ln fill-olive" x="30" y="124" width="200" height="38" rx="4" />
+                  <path pathLength="1" class="ln" d="M46 144 L190 144" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Timer -->
+            <div class="j-panel" role="tabpanel" id="panel-timer" aria-labelledby="tab-timer" hidden>
+              <div class="j-copy">
+                <h3>Sit down, start the dial</h3>
+                <ul class="hand-list">
+                  <li>25, 45 or 60 minutes, or your own length</li>
+                  <li>Pause, stop, and keep going after a refresh</li>
+                  <li>Countdown in the tab title, soft chime at the end</li>
+                  <li>Finished? It goes straight into your history</li>
+                </ul>
+                <a href="tools.html" class="link" data-enter>Start a focus session →</a>
+              </div>
+              <svg class="j-art draw" viewBox="0 0 260 180" aria-hidden="true">
+                <g filter="url(#rough)">
+                  <circle pathLength="1" class="ln" cx="130" cy="96" r="66" />
+                  <path pathLength="1" class="ln accent thick" d="M130 30 A66 66 0 0 1 192 118" />
+                  <path pathLength="1" class="ln" d="M120 20 L140 20 M130 20 L130 30" />
+                  <path pathLength="1" class="ln" d="M130 96 L130 58 M130 96 L156 108" />
+                  <text x="102" y="150" class="art-hand">25:00</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Exams -->
+            <div class="j-panel" role="tabpanel" id="panel-exams" aria-labelledby="tab-exams" hidden>
+              <div class="j-copy">
+                <h3>No more surprise exams</h3>
+                <ul class="hand-list">
+                  <li>Add each exam with its subject and date</li>
+                  <li>See the days left, nearest first</li>
+                  <li>Get flagged when it's a week away or less</li>
+                </ul>
+                <a href="tools.html#exams" class="link" data-enter>Add your exams →</a>
+              </div>
+              <svg class="j-art draw" viewBox="0 0 260 180" aria-hidden="true">
+                <g filter="url(#rough)">
+                  <rect pathLength="1" class="ln" x="50" y="26" width="160" height="140" rx="6" />
+                  <path pathLength="1" class="ln fill-terra" d="M50 32 Q50 26 56 26 L204 26 Q210 26 210 32 L210 56 L50 56 Z" />
+                  <path pathLength="1" class="ln" d="M84 16 L84 36 M176 16 L176 36" />
+                  <text x="96" y="130" class="art-big">5</text>
+                  <text x="150" y="128" class="art-hand">days!</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- History -->
+            <div class="j-panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden>
+              <div class="j-copy">
+                <h3>Every session, findable</h3>
+                <ul class="hand-list">
+                  <li>Newest first, with edit and delete</li>
+                  <li>Search by subject or topic</li>
+                  <li>Filter by subject or date range</li>
+                  <li>Totals for whatever you've filtered</li>
+                </ul>
+                <a href="history.html" class="link" data-enter>Browse history →</a>
+              </div>
+              <svg class="j-art draw" viewBox="0 0 260 180" aria-hidden="true">
+                <g filter="url(#rough)">
+                  <rect pathLength="1" class="ln" x="30" y="20" width="200" height="26" rx="13" />
+                  <circle pathLength="1" class="ln" cx="48" cy="33" r="6" /><path pathLength="1" class="ln" d="M52 37 L58 43" />
+                  <path pathLength="1" class="ln" d="M30 70 L230 70 M30 104 L230 104 M30 138 L230 138" />
+                  <circle cx="40" cy="87" r="5" class="fill-terra" />
+                  <circle cx="40" cy="121" r="5" class="fill-olive" />
+                  <circle cx="40" cy="155" r="5" class="fill-peach" />
+                  <path pathLength="1" class="ln" d="M56 87 L150 87 M56 121 L136 121 M56 155 L160 155" />
+                  <path pathLength="1" class="ln accent" d="M196 87 L216 87 M196 121 L216 121 M196 155 L216 155" />
+                </g>
+              </svg>
+            </div>
           </div>
         </div>
-        <div class="bar-chart" id="subjectChart" aria-live="polite"></div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Daily chart -->
-      <section class="card" aria-labelledby="dailyTitle">
-        <div class="card-head">
-          <h2 id="dailyTitle">Last 7 days</h2>
-          <span class="muted small">minutes per day</span>
-        </div>
-        <div class="col-chart" id="dailyChart"></div>
-      </section>
+    <!-- ================= GOAL PICKER ================= -->
+    <section class="section goal" id="goal">
+      <div class="container goal-inner">
+        <div class="goal-copy reveal">
+          <p class="eyebrow">Before you go in</p>
+          <h2 class="section-title">How many hours a week are you aiming for?</h2>
+          <p class="muted">Slide to pick a goal. We'll save it, and your dashboard will track you against it.</p>
 
-      <!-- Recent sessions -->
-      <section class="card" aria-labelledby="recentTitle">
-        <div class="card-head">
-          <h2 id="recentTitle">Recent sessions</h2>
-          <a href="history.html" class="link small">View all →</a>
+          <div class="goal-picker">
+            <label for="goalRange" class="sr-only">Weekly study goal in hours</label>
+            <input type="range" id="goalRange" min="1" max="40" step="0.5" value="10" />
+            <div class="goal-readout">
+              <span class="goal-big" id="goalBig">10</span>
+              <span class="goal-unit">hours / week</span>
+            </div>
+            <p class="hand goal-per-day" id="goalPerDay">about 1 h 26 m a day</p>
+            <p class="goal-mood" id="goalMood">A solid, steady week.</p>
+            <button type="button" class="btn-sketch btn-sketch-primary" id="goalSave">Save goal &amp; open dashboard</button>
+          </div>
         </div>
-        <ul class="recent" id="recentList"></ul>
-      </section>
 
-      <!-- Exam countdown (bonus) -->
-      <section class="card" aria-labelledby="examTitle">
-        <div class="card-head">
-          <h2 id="examTitle">Exam countdown</h2>
-          <a href="tools.html#exams" class="link small">Manage →</a>
-        </div>
-        <ul class="exam-list" id="examList"></ul>
-      </section>
+        <figure class="goal-art reveal" aria-hidden="true">
+          <svg viewBox="0 0 320 220" id="goalChart">
+            <g filter="url(#rough)" stroke="#35312D" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 190 L304 190" stroke-width="2.4" fill="none" />
+              <g id="goalBars"></g>
+            </g>
+            <g class="goal-days" font-family="Caveat, cursive" font-size="18" fill="#5B4636" text-anchor="middle">
+              <text x="44" y="212">M</text><text x="84" y="212">T</text><text x="124" y="212">W</text>
+              <text x="164" y="212">T</text><text x="204" y="212">F</text><text x="244" y="212">S</text><text x="284" y="212">S</text>
+            </g>
+          </svg>
+          <figcaption class="hand">your week, if you keep it up</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <!-- Coach notes (bonus) -->
-      <section class="card card-note" aria-labelledby="coachTitle">
-        <div class="card-head">
-          <h2 id="coachTitle">Coach notes</h2>
-          <span class="muted small">from your own logs</span>
-        </div>
-        <ol class="coach" id="coachList"></ol>
-      </section>
-    </div>
+    <!-- ================= FINAL CTA ================= -->
+    <section class="final">
+      <div class="container final-inner reveal">
+        <svg class="final-swoosh draw" viewBox="0 0 400 60" aria-hidden="true">
+          <path pathLength="1" class="ln" filter="url(#rough)" d="M6 40 C80 6 180 54 260 24 S370 12 394 30" />
+        </svg>
+        <h2>Your desk is ready.</h2>
+        <p>Pull up a chair. The first session is the hardest one.</p>
+        <a href="dashboard.html" class="btn-sketch btn-sketch-light" data-enter id="finalCta">Enter StudySprint →</a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
       <p>StudySprint · Data is saved only in this browser.</p>
-      <button type="button" class="link small" id="resetBtn">Clear all data</button>
+      <nav class="footer-links" aria-label="Pages">
+        <a href="dashboard.html" class="link small" data-enter>Dashboard</a>
+        <a href="log.html" class="link small" data-enter>Log</a>
+        <a href="history.html" class="link small" data-enter>History</a>
+        <a href="tools.html" class="link small" data-enter>Focus &amp; exams</a>
+      </nav>
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Page-turn transition into the app -->
+  <div class="page-turn" id="pageTurn" aria-hidden="true">
+    <div class="page-turn-sheet"></div>
+  </div>
 
   <script src="js/store.js"></script>
-  <script src="js/dashboard.js"></script>
-  <script src="js/intro.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

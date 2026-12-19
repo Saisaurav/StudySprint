@@ -1,66 +1,282 @@
 # StudySprint — Smart Study Planner
 
-A simple personal study tracker, styled like a warm study journal, that turns daily study logs into clear feedback and helpful reminders. Built for the IAIB 2026 problem statement.
+**Turn study sessions into meaningful insights.**
 
-**Live app:** _add your live link here_
-**Video:** _add your unlisted YouTube / Google Drive link here_
+StudySprint is a responsive, browser-based study planner built for the **IAIB 2026 challenge**. Designed with the feel of a warm study journal, it helps students understand where their study time goes, identify subjects that need attention, and stay on track with their weekly goals.
 
-## What it does
-Students log each study session (date, subject, optional topic, minutes, confidence 1–5). StudySprint shows where their time goes, which subjects are neglected or weak, and how close they are to their weekly study-hours goal.
+**Live Application:** https://saisaurav.github.io/StudySprint/
+
+**Video Demonstration:** https://drive.google.com/file/d/110kUfsnav8UZn1PSJnNCTXddRtO7ASUw/view?usp=drive_link
+
+---
+
+## Overview
+
+Students often spend hours studying without knowing whether they are making meaningful progress, distributing their time effectively, or giving enough attention to weaker subjects.
+
+StudySprint addresses this by turning everyday study sessions into useful insights. Students can log their sessions, track their confidence, monitor weekly goals, identify neglected subjects and organise upcoming examinations.
+
+The application is designed for individual students and works directly in the browser without requiring an account.
+
+---
 
 ## Features
 
-| # | Feature | Where | How it works |
-|---|---------|-------|--------------|
-| F1 | Add an entry | Log session | Form with date, subject, topic, minutes and confidence. Rejects blank fields, zero/negative or non-whole minutes, sessions over 24 h, impossible or future dates, and confidence outside 1–5. Errors show next to each field. |
-| F2 | Saved history | History | All sessions, newest first. Stored in the browser's `localStorage`, so they stay after refresh or reopening. |
-| F3 | Edit and delete | History → Edit / Delete | Edit opens the same form pre-filled; delete asks for confirmation. Totals, charts, progress and alerts recalculate immediately (also across open tabs). |
-| F4 | Filter and search | History | Search by subject or topic, filter by subject and by a From/To date range (validated), plus quick ranges: This week, Last 30 days, All time. Shows the count and total time of matching sessions. |
-| F5 | Goal and dashboard | Dashboard | Set a weekly study-hours goal. Shows hours this week, a progress bar to the goal, the weakest subject (the subject containing the lowest individual recorded confidence rating; ties are resolved by recency and then average confidence), a study-time-per-subject chart and a minutes-per-day chart for the last 7 days. |
-| F6 | Smart alerts | Dashboard | "You haven't studied Science for 3 days. Time to revise it!" for any subject not studied in 3+ days (disappears when a recent session is added); "You're 7 hours short of this week's target." calculated from the current week's total; low-confidence and "nothing logged today" reminders. |
+### 1. Study Dashboard
 
-**"This week"** means the last 7 days: today and the 6 days before it.
+- Track total study hours over the last 7 days.
+- Visualise study time across different subjects.
+- View daily study trends through charts.
+- Identify the weakest subject based on recorded confidence ratings.
+- Monitor progress towards a personalised weekly study goal.
+- View upcoming examination countdowns.
 
-### Bonus features
-- **Focus timer** (Focus & exams page): pick a subject and 25/45/60 or custom minutes. The countdown survives a page refresh, shows in the tab title and plays a soft chime when done. When it finishes (or you stop early) it opens a short form so you can save the session straight to your history.
-- **Exam countdown**: add exam dates (past dates rejected). Shows days left on the dashboard and the Focus page, and adds a dated alert when an exam is 7 days away or less.
-- **Study streak and revision reminders**: consecutive study days, plus reminders for subjects untouched for 3+ days.
-- **Study coach notes**: rule-based suggestions built only from the student's own logs, e.g. subject balance this week, time spent on the next exam's subject, confidence trend, average session length and strongest study day. (No external AI service or API key is used.)
-- **Opening animation**: a 4-second illustrated study desk (inline SVG + CSS) that ends on the StudySprint logo. Plays once per browser session, click, tap or any key skips it, and it respects reduced-motion settings.
-- Daily minutes needed to reach the weekly goal
-- "Load sample data" button with fictional sessions and exams for demos
-- Works on laptop and small phone screens; keyboard and screen-reader friendly
+### 2. Study Session Logging
+
+- Record the subject, topic, date, duration and confidence level.
+- Automatically update dashboard statistics after saving.
+- Validate entries to prevent blank fields, invalid dates and durations.
+- Reject zero or negative durations, non-whole minutes, sessions exceeding 24 hours, future dates and confidence ratings outside 1–5.
+- Display field-specific validation messages.
+
+### 3. Study History
+
+- View all saved sessions in chronological order, newest first.
+- Edit existing entries or delete them with confirmation.
+- Search by subject or topic.
+- Filter by subject and date range.
+- Use quick filters for This Week, Last 30 Days and All Time.
+- View the number of matching sessions and their combined study time.
+- Automatically recalculate dashboard statistics after changes.
+
+### 4. Smart Alerts
+
+- Receive reminders about subjects that have not been studied recently.
+- Get notified about remaining weekly study targets.
+- Identify subjects with low recorded confidence.
+- Receive reminders when no study session has been logged that day.
+- Automatically update alerts as study data changes.
+
+### 5. Focus Timer
+
+- Choose from preset durations of 25, 45 or 60 minutes.
+- Set a custom timer duration.
+- Pause or stop a focus session.
+- Save completed or stopped sessions directly to study history.
+- Retain countdown state across page refreshes.
+- Display the countdown in the browser tab title.
+- Receive a soft audio notification when the timer finishes.
+
+### 6. Exam Countdown
+
+- Schedule upcoming examinations by subject and date.
+- View countdowns to upcoming examinations.
+- Receive alerts when an examination is seven days away or less.
+- Highlight approaching examination dates.
+- Reject past examination dates.
+
+---
+
+## Additional Features
+
+- **Study Streaks:** Track consecutive days of studying.
+- **Revision Reminders:** Identify subjects that have not been studied for three or more days.
+- **Study Coach:** Rule-based suggestions generated from the student's own study history, including subject balance, confidence trends, session length, strongest study day and examination preparation.
+- **Daily Goal Guidance:** Calculate the daily study time needed to reach the weekly target.
+- **Sample Data:** Load fictional study sessions and examinations for demonstrations.
+- **Interactive Homepage:** A hand-drawn landing page with a clickable study desk (lamp, notebook, sticky note), feature tabs, a weekly-goal picker that saves to the dashboard, and a page-turn transition into the app.
+- **Opening Animation:** An illustrated study desk introduction with reduced-motion support. Plays once per browser session and can be skipped.
+- **Responsive Design:** Adapted for desktop and mobile screens.
+- **Accessibility:** Keyboard and screen-reader-friendly interactions.
+
+The Study Coach uses locally calculated rules and does not depend on an external AI service or API key.
+
+---
 
 ## Screenshots
-_Add screenshots of the Dashboard, Log, History and Focus & exams pages (desktop and phone)._
 
-## Run it
-No build step, no login, no server code. Open `index.html` in a browser, or host the folder on any static host (GitHub Pages, Netlify, Vercel).
+### Dashboard
 
+<table>
+<tr>
+<th width="75%">Desktop</th>
+<th width="25%">Mobile</th>
+</tr>
+<tr>
+<td width="75%"><img src="./screenshots/dashboard-desktop.png" width="100%" alt="StudySprint dashboard on desktop"></td>
+<td width="25%" align="center"><img src="./screenshots/dashboard-mobile.png" width="150" alt="StudySprint dashboard on mobile"></td>
+</tr>
+</table>
+
+### Study Session Logging
+
+<table>
+<tr>
+<th width="75%">Desktop</th>
+<th width="25%">Mobile</th>
+</tr>
+<tr>
+<td width="75%"><img src="./screenshots/logging-desktop.png" width="100%" alt="StudySprint session logging on desktop"></td>
+<td width="25%" align="center"><img src="./screenshots/logging-mobile.png" width="150" alt="StudySprint session logging on mobile"></td>
+</tr>
+</table>
+
+### Study History
+
+<table>
+<tr>
+<th width="75%">Desktop</th>
+<th width="25%">Mobile</th>
+</tr>
+<tr>
+<td width="75%"><img src="./screenshots/history-desktop.png" width="100%" alt="StudySprint history on desktop"></td>
+<td width="25%" align="center"><img src="./screenshots/history-mobile.png" width="150" alt="StudySprint history on mobile"></td>
+</tr>
+</table>
+
+### Focus Timer and Examinations
+
+<table>
+<tr>
+<th width="75%">Desktop</th>
+<th width="25%">Mobile</th>
+</tr>
+<tr>
+<td width="75%"><img src="./screenshots/focus-desktop.png" width="100%" alt="StudySprint focus timer and examinations on desktop"></td>
+<td width="25%" align="center"><img src="./screenshots/focus-mobile.png" width="150" alt="StudySprint focus timer and examinations on mobile"></td>
+</tr>
+</table>
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive layouts |
+| Vanilla JavaScript | Application logic and interactivity |
+| Browser LocalStorage | Persistent client-side data |
+| Google Fonts | Fraunces and Karla typography |
+| Web Audio API | Focus timer notification sound |
+| Inline SVG | Logo and opening animation graphics |
+
+StudySprint is a static web application. It does not require a frontend framework, backend server, external AI API or user authentication.
+
+---
+
+## Data Storage and Privacy
+
+StudySprint uses browser `localStorage` to save study sessions, goals, examinations and other application data.
+
+- Data persists after refreshing or reopening the application in the same browser.
+- No account or login is required.
+- No external database is used.
+- Sample data is fictional.
+- Data is stored locally in the user's browser.
+
+Since data is browser-specific, it is not automatically synchronised between different devices or browsers. Clearing browser storage may erase saved application data.
+
+---
+
+## Running Locally
+
+StudySprint is a static web application and requires no build process or dependency installation.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/saisaurav/StudySprint.git
+   ```
+
+2. Navigate into the project directory:
+
+   ```bash
+   cd StudySprint
+   ```
+
+3. Open `index.html` in your browser. It opens the homepage, which leads into the dashboard (`dashboard.html`).
+
+Alternatively, host the project folder using GitHub Pages or another static hosting provider.
+
+---
+
+## Project Structure
+
+```text
+StudySprint/
+│
+├── index.html        (homepage)
+├── dashboard.html
+├── log.html
+├── history.html
+├── tools.html
+│
+├── css/
+│   ├── styles.css
+│   ├── home.css
+│   └── intro.css
+│
+├── js/
+│   ├── store.js
+│   ├── dashboard.js
+│   ├── log.js
+│   ├── history.js
+│   ├── tools.js
+│   ├── home.js
+│   └── intro.js
+│
+├── assets/
+│   ├── logo and emblem
+│   ├── favicon
+│   └── touch icon
+│
+└── screenshots/
+    ├── dashboard-desktop.png
+    ├── dashboard-mobile.png
+    ├── logging-desktop.png
+    ├── logging-mobile.png
+    ├── history-desktop.png
+    ├── history-mobile.png
+    ├── focus-desktop.png
+    └── focus-mobile.png
 ```
-index.html        Dashboard
-log.html          Add / edit a session
-history.html      Saved history, filters, edit and delete
-tools.html        Focus timer and exam countdown
-css/styles.css    Shared styles (responsive)
-css/intro.css     Opening animation styles
-js/store.js       Data layer: localStorage, validation, calculations, alerts
-js/dashboard.js   Dashboard page
-js/log.js         Log / edit page
-js/history.js     History page
-js/tools.js       Focus timer and exam countdown
-js/intro.js       Opening animation (dashboard, once per session)
-assets/           Logo wordmark, emblem, favicon and touch icon
-```
 
-## Tech and tools used
-- HTML, CSS and vanilla JavaScript — no frameworks or libraries
-- Browser `localStorage` for saving data
-- Google Fonts (Fraunces and Karla)
-- Web Audio API for the timer chime
-- Lovable (AI assistant / app builder) — used to generate the application code
-- Node.js — used for JavaScript syntax checks and data-layer tests during final QA
-- _Add any other tools actually used for editing, hosting, screen recording and AI-assisted review before submission._
+---
 
-## Data and privacy
-All data stays in the user's own browser. The sample data is fictional. No accounts, passwords or API keys are used.
+## Testing and Quality Assurance
+
+- JavaScript syntax checks across application scripts.
+- Data-layer tests covering storage and calculations.
+- Validation checks for study-session entries.
+- Local asset and page-reference checks.
+- Responsive layouts for desktop and mobile screens.
+
+---
+
+## Tools and Credits
+
+- **HTML, CSS and JavaScript:** Core application development.
+- **Lovable:** AI-assisted application development and code generation.
+- **Node.js:** JavaScript syntax checks and data-layer testing.
+- **Google Fonts:** Typography.
+- **Git and GitHub:** Version control and source-code hosting.
+- **GitHub Pages:** Application deployment.
+
+---
+
+## Project Information
+
+**Project:** StudySprint — Smart Study Planner
+
+**Challenge:** IAIB 2026
+
+**Repository:** https://github.com/saisaurav/StudySprint
+
+**Live Application:** https://saisaurav.github.io/StudySprint/
+
+**Video Demonstration:** https://drive.google.com/file/d/110kUfsnav8UZn1PSJnNCTXddRtO7ASUw/view?usp=drive_link
+
+---
+
+**Study smarter, not just longer.**
