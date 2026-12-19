@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · StudySprint</title>
+  <meta name="description" content="StudySprint — a smart study planner that turns your daily study logs into clear feedback and reminders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/intro.css" />
+  <!-- Intro: decide before first paint whether to play it (once per browser session) -->
+  <script>
+    (function () {
+      try {
+        if (!sessionStorage.getItem('ss-intro-seen')) {
+          var r = document.documentElement;
+          r.classList.add('ss-intro');
+          setTimeout(function () { r.classList.remove('ss-intro'); }, 7000);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand" aria-label="StudySprint home">
+        <img src="assets/logo-wordmark.png" alt="StudySprint" class="brand-logo" width="900" height="207" />
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" class="nav-link active" aria-current="page">Dashboard</a>
+        <a href="log.html" class="nav-link">Log</a>
+        <a href="history.html" class="nav-link">History</a>
+        <a href="tools.html" class="nav-link">Focus &amp; exams</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow" id="todayLabel">Today</p>
+        <h1>Your study dashboard</h1>
+        <p class="muted">"This week" means the last 7 days, including today.</p>
+      </div>
+      <div class="head-actions">
+        <a href="tools.html" class="btn btn-ghost">Start focus timer</a>
+        <a href="log.html" class="btn btn-primary">Log a session</a>
+      </div>
+    </section>
+
+    <!-- Empty state (shown when there are no sessions) -->
+    <section id="emptyState" class="card empty" hidden>
+      <h2>No study sessions yet</h2>
+      <p class="muted">Log your first session, or load fictional sample data to see how the dashboard works.</p>
+      <div class="empty-actions">
+        <a href="log.html" class="btn btn-primary">Log your first session</a>
+        <button type="button" class="btn btn-ghost" id="loadSampleBtn">Load sample data</button>
+      </div>
+    </section>
+
+    <!-- Key totals -->
+    <section class="stats" aria-label="Key totals">
+      <article class="card stat">
+        <p class="stat-label">Hours this week</p>
+        <p class="stat-value" id="statWeekHours">0 h</p>
+        <p class="stat-sub" id="statWeekSessions">0 sessions</p>
+      </article>
+      <article class="card stat">
+        <p class="stat-label">Weekly goal</p>
+        <p class="stat-value" id="statGoalPct">0%</p>
+        <p class="stat-sub" id="statGoalSub">of 10 h target</p>
+      </article>
+      <article class="card stat">
+        <p class="stat-label">Weakest subject</p>
+        <p class="stat-value stat-value-text" id="statWeakest">—</p>
+        <p class="stat-sub" id="statWeakestSub">Lowest average confidence</p>
+      </article>
+      <article class="card stat">
+        <p class="stat-label">Study streak</p>
+        <p class="stat-value" id="statStreak">0 days</p>
+        <p class="stat-sub" id="statStreakSub">Log today to keep it going</p>
+      </article>
+    </section>
+
+    <div class="grid">
+      <!-- Goal + progress -->
+      <section class="card" aria-labelledby="goalTitle">
+        <div class="card-head">
+          <h2 id="goalTitle">Weekly target</h2>
+          <span class="pill" id="goalPill">0 / 10 h</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Progress towards weekly target" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalProgress">
+          <div class="progress-bar" id="goalBar"></div>
+        </div>
+        <p class="muted small" id="goalText">Set a goal to start tracking.</p>
+
+        <form id="goalForm" class="goal-form" novalidate>
+          <label for="goalInput">Study hours per week</label>
+          <div class="goal-row">
+            <input type="number" id="goalInput" name="goal" min="1" max="100" step="0.5" inputmode="decimal" required />
+            <button type="submit" class="btn btn-primary">Save goal</button>
+          </div>
+          <p class="field-error" id="goalError" role="alert"></p>
+        </form>
+      </section>
+
+      <!-- Smart alerts -->
+      <section class="card" aria-labelledby="alertsTitle">
+        <div class="card-head">
+          <h2 id="alertsTitle">Smart alerts</h2>
+          <span class="pill pill-soft" id="alertCount">0</span>
+        </div>
+        <ul class="alerts" id="alertsList" aria-live="polite"></ul>
+      </section>
+
+      <!-- Subject chart -->
+      <section class="card card-wide" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 id="chartTitle">Study time per subject</h2>
+          <div class="segmented" role="group" aria-label="Chart range">
+            <button type="button" class="seg-btn active" data-range="week" aria-pressed="true">This week</button>
+            <button type="button" class="seg-btn" data-range="all" aria-pressed="false">All time</button>
+          </div>
+        </div>
+        <div class="bar-chart" id="subjectChart" aria-live="polite"></div>
+      </section>
+
+      <!-- Daily chart -->
+      <section class="card" aria-labelledby="dailyTitle">
+        <div class="card-head">
+          <h2 id="dailyTitle">Last 7 days</h2>
+          <span class="muted small">minutes per day</span>
+        </div>
+        <div class="col-chart" id="dailyChart"></div>
+      </section>
+
+      <!-- Recent sessions -->
+      <section class="card" aria-labelledby="recentTitle">
+        <div class="card-head">
+          <h2 id="recentTitle">Recent sessions</h2>
+          <a href="history.html" class="link small">View all →</a>
+        </div>
+        <ul class="recent" id="recentList"></ul>
+      </section>
+
+      <!-- Exam countdown (bonus) -->
+      <section class="card" aria-labelledby="examTitle">
+        <div class="card-head">
+          <h2 id="examTitle">Exam countdown</h2>
+          <a href="tools.html#exams" class="link small">Manage →</a>
+        </div>
+        <ul class="exam-list" id="examList"></ul>
+      </section>
+
+      <!-- Coach notes (bonus) -->
+      <section class="card card-note" aria-labelledby="coachTitle">
+        <div class="card-head">
+          <h2 id="coachTitle">Coach notes</h2>
+          <span class="muted small">from your own logs</span>
+        </div>
+        <ol class="coach" id="coachList"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>StudySprint · Data is saved only in this browser.</p>
+      <button type="button" class="link small" id="resetBtn">Clear all data</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/intro.js"></script>
+</body>
+</html>

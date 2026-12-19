@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History · StudySprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand" aria-label="StudySprint home">
+        <img src="assets/emblem.png" alt="" class="brand-emblem" width="256" height="256" />
+        <span class="brand-name">Study<span class="brand-accent">Sprint</span></span>
+        <span class="brand-tag">a study journal</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="log.html" class="nav-link">Log</a>
+        <a href="history.html" class="nav-link active" aria-current="page">History</a>
+        <a href="tools.html" class="nav-link">Focus &amp; exams</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow">Saved history</p>
+        <h1>All study sessions</h1>
+        <p class="muted">Newest first. Edit or delete any entry; the dashboard updates instantly.</p>
+      </div>
+      <a href="log.html" class="btn btn-primary">Log a session</a>
+    </section>
+
+    <form class="card filters" id="filters" novalidate>
+      <div class="filter-grid">
+        <div class="field field-search">
+          <label for="q">Search</label>
+          <input type="search" id="q" placeholder="Subject or topic" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="fSubject">Subject</label>
+          <select id="fSubject"><option value="">All subjects</option></select>
+        </div>
+        <div class="field">
+          <label for="fFrom">From</label>
+          <input type="date" id="fFrom" />
+        </div>
+        <div class="field">
+          <label for="fTo">To</label>
+          <input type="date" id="fTo" />
+        </div>
+      </div>
+      <div class="filter-foot">
+        <div class="quick-ranges" aria-label="Quick date ranges">
+          <button type="button" class="chip" data-range="7">This week</button>
+          <button type="button" class="chip" data-range="30">Last 30 days</button>
+          <button type="button" class="chip" data-range="all">All time</button>
+        </div>
+        <button type="reset" class="link small" id="clearFilters">Clear filters</button>
+      </div>
+      <p class="field-error" id="filterError" role="alert"></p>
+    </form>
+
+    <section class="results-head" aria-live="polite">
+      <p id="resultSummary" class="muted"></p>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header" aria-hidden="true">
+        <span>Date</span><span>Subject · Topic</span><span>Time</span><span>Confidence</span><span></span>
+      </div>
+      <ul class="session-list" id="sessionList"></ul>
+      <div class="empty-inline" id="emptyList" hidden>
+        <p id="emptyText">No sessions yet.</p>
+        <a href="log.html" class="btn btn-primary" id="emptyAction">Log your first session</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="deleteDialog" aria-labelledby="delTitle">
+    <form method="dialog">
+      <h2 id="delTitle">Delete this session?</h2>
+      <p class="muted" id="delText"></p>
+      <div class="form-actions">
+        <button value="cancel" class="btn btn-ghost">Cancel</button>
+        <button value="confirm" class="btn btn-danger" id="confirmDelete">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>StudySprint · Data is saved only in this browser.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

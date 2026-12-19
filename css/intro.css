@@ -1,0 +1,100 @@
+/* ============================================================
+   StudySprint — opening animation (dashboard only)
+   Self-contained: every selector is prefixed with .ss-intro
+   so nothing here touches the app's own styles.
+   ============================================================ */
+
+/* Cover painted before the intro script runs, so the dashboard never flashes.
+   Fades itself out after 6.5 s as a fail-safe if intro.js does not load. */
+html.ss-intro::after {
+  content: ""; position: fixed; inset: 0; z-index: 9998;
+  background: #F7F0E8;
+  animation: ss-cover-failsafe .3s ease 6.5s forwards;
+}
+@keyframes ss-cover-failsafe { to { opacity: 0; visibility: hidden; } }
+
+html.ss-intro, html.ss-intro body,
+html.ss-intro-lock, html.ss-intro-lock body { overflow: hidden; }
+
+.ss-intro {
+  --ss-cream: #F7F0E8; --ss-terra: #B85F43; --ss-peach: #D99B75;
+  --ss-olive: #82917A; --ss-espresso: #35312D;
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(10px, 2.5vh, 22px); padding: 24px;
+  background: var(--ss-cream); color: var(--ss-espresso);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.ss-intro.is-out { animation: ss-out .5s cubic-bezier(.6,0,.4,1) forwards; }
+.ss-intro.is-out .ss-intro-stage { animation: ss-stage-out .5s cubic-bezier(.6,0,.4,1) forwards; }
+@keyframes ss-out { to { opacity: 0; visibility: hidden; } }
+@keyframes ss-stage-out { to { transform: translateY(-14px) scale(.97); } }
+
+.ss-intro-stage { display: flex; flex-direction: column; align-items: center; gap: inherit; }
+.ss-intro-scene { width: min(80vw, 420px); max-height: 46vh; height: auto; overflow: visible; display: block; }
+.ss-blob, .ss-board, .ss-leg, .ss-pencil, .ss-glow, .ss-badge { transform-box: fill-box; }
+
+/* ---------- scene parts (start hidden, animate to final state) ---------- */
+.ss-blob   { transform-origin: center; animation: ss-pop .7s cubic-bezier(.2,.8,.2,1) both; }
+.ss-board  { transform-origin: center; animation: ss-grow-x .6s cubic-bezier(.3,.7,.2,1) .1s both; }
+.ss-leg    { transform-origin: top;    animation: ss-grow-y .35s ease-out .5s both; }
+.ss-lamp   { animation: ss-rise .6s cubic-bezier(.2,.8,.2,1) .5s both; }
+.ss-book   { animation: ss-slide .8s cubic-bezier(.2,.9,.25,1.12) .8s both; }
+.ss-pencil { transform-origin: center; animation: ss-settle .7s cubic-bezier(.3,.7,.3,1) 1.25s both; }
+.ss-cone   { animation: ss-switch .5s steps(1, end) 1.75s both; }
+.ss-glow   { transform-origin: center; animation: ss-glow .45s ease-out 1.8s both; }
+.ss-bulb   { animation: ss-bulb .5s steps(1, end) 1.75s both; }
+.ss-badge  { transform-origin: center; animation: ss-pop .35s cubic-bezier(.2,.9,.3,1.4) 2s both; }
+.ss-check  { stroke-dasharray: 26; animation: ss-draw .4s ease-out 2.2s both; }
+
+/* ---------- wordmark (logo image wipes in like a sprint) ---------- */
+.ss-intro-word { text-align: center; line-height: 1.1; display: flex; flex-direction: column; align-items: center; }
+.ss-intro-logo {
+  display: block; width: min(64vw, 300px); height: auto;
+  animation: ss-wipe .75s cubic-bezier(.6,0,.2,1) 2.4s both;
+}
+.ss-intro-tag {
+  margin: 12px 0 0; font-family: "Karla", system-ui, sans-serif; font-style: italic;
+  font-size: clamp(14px, 2.6vw, 17px); color: var(--ss-espresso); opacity: .8;
+  animation: ss-fade-up-soft .55s ease-out 2.75s both;
+}
+.ss-intro-skip {
+  position: absolute; left: 0; right: 0; bottom: max(22px, env(safe-area-inset-bottom));
+  margin: 0; text-align: center; font-family: "Karla", system-ui, sans-serif;
+  font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ss-espresso);
+  opacity: .5; animation: ss-fade-in .5s ease-out .7s both;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes ss-pop     { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes ss-grow-x  { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes ss-grow-y  { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes ss-rise    { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes ss-slide   { from { opacity: 0; transform: translateX(120px) rotate(6deg); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes ss-settle  {
+  0%   { opacity: 0; transform: translate(10px, -60px) rotate(-38deg); }
+  60%  { opacity: 1; transform: translate(0, 2px) rotate(4deg); }
+  80%  { transform: translate(0, -2px) rotate(-1.5deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ss-switch  { 0% { opacity: 0; } 25% { opacity: 1; } 45% { opacity: .25; } 60% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes ss-glow    { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes ss-bulb    { 0% { fill: #CDBFAE; } 25%, 100% { fill: #F7F0E8; } }
+@keyframes ss-draw    { from { stroke-dashoffset: 26; } to { stroke-dashoffset: 0; } }
+@keyframes ss-wipe { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-8px); } 15% { opacity: 1; } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes ss-fade-in { from { opacity: 0; } to { opacity: .5; } }
+@keyframes ss-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ss-fade-up-soft { from { opacity: 0; transform: translateY(6px); } to { opacity: .8; transform: none; } }
+
+/* Dashboard eases in underneath as the intro lifts away */
+html.ss-reveal main.page { animation: ss-reveal .6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes ss-reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- reduced motion: a still, finished scene and a gentle fade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ss-intro *, .ss-intro .ss-intro-stage { animation: none !important; }
+  .ss-intro.is-out { animation: ss-out .3s linear forwards; }
+  .ss-intro .ss-intro-tag { opacity: .8; }
+  .ss-intro .ss-intro-skip { opacity: .5; }
+  html.ss-reveal main.page { animation: none; }
+}
